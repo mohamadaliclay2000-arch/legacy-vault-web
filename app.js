@@ -545,8 +545,21 @@ function openLink(hash) {
   text("detail", detail);
   text("proceed", label);
 }
-async function finish(decision) {
+async function finish(decision, approved = false) {
+  if (classroomId && link.purpose === "confirm" && decision === "release" && !approved) {
+    dialog("letters", "Release the test messages?");
+    $("letters").replaceChildren(
+      node("p", "This will lock the fictional writer’s vault and put claim links in this session’s Demo inbox. You cannot undo this release."),
+      button("Cancel", () => close()),
+      button("Release test messages", async () => {
+        close();
+        await finish("release", true);
+      }, "primary"),
+    );
+    return;
+  }
   if (
+    !approved &&
     link.purpose === "confirm" &&
     decision === "release" &&
     !confirm("Confirm the writer has died? This cannot be reversed.")
