@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Legacy Vault</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="config.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <strong class="logo"
+          ><svg width="34" height="36" viewBox="0 0 34 36" aria-hidden="true">
+            <path fill="#6448c5" d="M17 0 34 16 17 36 0 16Z" />
+            <path fill="#b2a2ff" d="M17 0 25 16 17 36 9 16Z" />
+            <path fill="#fff" d="M6 16 17 9 28 16 17 24Z" /></svg
+          >Legacy Vault</strong
+        >
+        <nav>
+          <button id="demoMail" class="light" hidden>Demo inbox</button
+          ><span id="who"></span
+          ><button class="light" id="logout" hidden>Sign out</button>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <p id="status" role="status" hidden></p>
+      <section id="action" class="card narrow" hidden>
+        <h2 id="actionHeading"></h2>
+        <p id="detail"></p>
+        <form id="linkForm">
+          <label id="newPw" hidden
+            >New password<input
+              type="password"
+              minlength="10"
+              autocomplete="new-password"
+              id="resetPw" /></label
+          ><button id="proceed">Continue</button>
+          <button type="button" class="light" id="alive" hidden>
+            Writer is alive
+          </button>
+          <button type="button" class="light" id="cancelAction">Cancel</button>
+        </form>
+      </section>
+      <div id="welcome" class="welcome" hidden>
+        <article>
+          <small>PERSONAL MESSAGES</small>
+          <h1>Words for the people you love.</h1>
+          <p>
+            Save a letter, a voice note or a short video. Choose who receives it
+            and who can confirm when it’s time to share.
+          </p>
+          <p class="note">A missed check-in alone never sends your messages.</p>
+        </article>
+        <section class="card">
+          <h2 id="authHeading">Sign in</h2>
+          <form id="auth">
+            <label
+              >Email address<input
+                required
+                id="email"
+                type="email"
+                maxlength="254"
+                autocomplete="username"
+            /></label>
+            <label
+              >Password<input
+                required
+                id="password"
+                type="password"
+                minlength="10"
+                autocomplete="current-password"
+                placeholder="At least 10 characters"
+            /></label>
+            <button id="submitAuth">Sign in</button>
+            <button id="switchAuth" type="button" class="light">
+              Create account</button
+            ><button type="button" id="forgot" class="plain">
+              Forgot password?
+            </button>
+          </form>
+          <div id="quick" hidden>
+            <hr />
+            <p>Explore with a demo account</p>
+            <div class="row">
+              <button data-user="writer">Writer</button
+              ><button data-user="noura">Recipient</button
+              ><button data-user="admin">Admin</button>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div id="home" hidden>
+        <div class="heading">
+          <div>
+            <small>MY VAULT</small>
+            <h1>My messages</h1>
+          </div>
+          <button id="compose">+ New message</button>
+        </div>
+        <div class="grid">
+          <section class="hero">
+            <small id="state"></small>
+            <h2 id="next"></h2>
+            <p id="last"></p>
+            <button id="checkin">Confirm I’m alive</button>
+          </section>
+          <section class="card">
+            <div class="heading">
+              <small>TRUSTED CONTACT</small
+              ><button class="plain" id="settings">Edit</button>
+            </div>
+            <h3 id="contact"></h3>
+            <p id="verified"></p>
+            <button id="advance" class="light" hidden>
+              Simulate missed check-in
+            </button>
+          </section>
+        </div>
+        <div id="list"></div>
+        <section id="received" hidden>
+          <h2>Received messages</h2>
+          <div id="inbox"></div>
+        </section>
+      </div>
+      <section id="admin" hidden>
+        <small>ADMINISTRATION</small>
+        <div class="heading">
+          <h1>Account overview</h1>
+          <button id="refresh" class="light">Refresh</button>
+        </div>
+        <div id="metrics"></div>
+        <section class="card">
+          <h2>Recent accounts</h2>
+          <p>Showing up to 100 accounts. Message contents remain private.</p>
+          <div class="table">
+            <table>
+              <thead>
+                <tr>
+                  <th>Email</th>
+                  <th>Role</th>
+                  <th>Vault status</th>
+                  <th>Joined</th>
+                </tr>
+              </thead>
+              <tbody id="users"></tbody>
+            </table>
+          </div>
+        </section>
+        <button class="light" id="myVault">Show my personal vault</button>
+      </section>
+      <footer id="footer"></footer>
+    </main>
+    <dialog id="modal">
+      <button id="close" class="light" aria-label="Close">×</button>
+      <h2 id="modalTitle"></h2>
+      <p id="error" role="alert" hidden></p>
+      <form id="contactForm" hidden>
+        <label
+          >Trusted contact email<input
+            type="email"
+            id="address"
+            maxlength="254" /></label
+        ><label
+          >Check-in interval in days<input
+            type="number"
+            id="days"
+            min="1"
+            max="365"
+            required
+        /></label>
+        <p>
+          Saving resets your check-in timer. A new contact must accept the
+          invitation. Clear the address to remove your contact.
+        </p>
+        <button>Save settings</button>
+      </form>
+      <form id="editor" hidden>
+        <label>Title<input id="title" required maxlength="200" /></label
+        ><label
+          >Message or caption<textarea
+            id="message"
+            maxlength="10000"
+            required
+            rows="6"
+          ></textarea></label
+        ><label
+          >Audio or video up to 5 MB<input
+            id="file"
+            type="file"
+            accept="audio/mpeg,audio/wav,audio/mp4,audio/webm,video/mp4,video/webm"
+        /></label>
+        <div id="player"></div>
+        <button>Save message</button>
+        <button type="button" id="removeMedia" hidden class="light">
+          Remove attachment
+        </button>
+      </form>
+      <section id="people" hidden>
+        <p id="forTitle"></p>
+        <div id="persons"></div>
+        <form id="person">
+          <label
+            >Recipient name<input id="name" maxlength="120" required /></label
+          ><label
+            >Email address<input
+              type="email"
+              id="recipient"
+              maxlength="254"
+              required /></label
+          ><button id="savePerson">Add recipient</button>
+          <button type="button" class="light" id="clearPerson">Clear</button>
+        </form>
+      </section>
+      <section id="read" hidden>
+        <p id="body"></p>
+        <div id="media"></div>
+      </section>
+      <section id="letters" hidden></section>
+    </dialog>
+  </body>
+</html>
